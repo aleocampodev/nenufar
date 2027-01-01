@@ -78,6 +78,7 @@ export interface Config {
     media: Media;
     posts: Post;
     events: Event;
+    leads: Lead;
     testimonials: Testimonial;
     'agent-messages': AgentMessage;
     'agent-traces': AgentTrace;
@@ -116,6 +117,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    leads: LeadsSelect<false> | LeadsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     'agent-messages': AgentMessagesSelect<false> | AgentMessagesSelect<true>;
     'agent-traces': AgentTracesSelect<false> | AgentTracesSelect<true>;
@@ -492,7 +494,7 @@ export interface Page {
    */
   hero: {
     /**
-     * Elige "Hero Principal Nénufar" para la página de Inicio.
+     * Elige "Hero Principal Nenúfar" para la página de Inicio.
      */
     type: 'hero' | 'slider' | 'lowImpact' | 'mediumImpact' | 'highImpact' | 'none';
     /**
@@ -1392,6 +1394,35 @@ export interface Event {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Mini-CRM de potenciales clientas capturadas desde la web y ferias
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads".
+ */
+export interface Lead {
+  id: number;
+  name: string;
+  /**
+   * Formato normalizado E.164 (ej. +573011208757)
+   */
+  whatsapp: string;
+  interest?: ('feria' | 'collares' | 'aretes' | 'conjuntos' | 'personalizado' | 'otro') | null;
+  /**
+   * Nota opcional dejada por la visitante (ej. pieza vista en feria o colores)
+   */
+  notes?: string | null;
+  status: 'new' | 'contacted' | 'converted' | 'archived';
+  source: 'home' | 'feria-qr' | 'shop' | 'manual';
+  /**
+   * Seguimiento interno (solo visible en el panel admin)
+   */
+  adminNotes?: string | null;
+  consentAccepted: boolean;
+  consentTimestamp?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Testimonios de compradoras con foto real para la landing
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1577,6 +1608,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'events';
         value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'leads';
+        value: number | Lead;
       } | null)
     | ({
         relationTo: 'testimonials';
@@ -2124,6 +2159,23 @@ export interface EventsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads_select".
+ */
+export interface LeadsSelect<T extends boolean = true> {
+  name?: T;
+  whatsapp?: T;
+  interest?: T;
+  notes?: T;
+  status?: T;
+  source?: T;
+  adminNotes?: T;
+  consentAccepted?: T;
+  consentTimestamp?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

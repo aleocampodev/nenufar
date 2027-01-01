@@ -21,6 +21,7 @@ import { AgentMessages } from '@/collections/AgentMessages'
 import { AgentTraces } from '@/collections/AgentTraces'
 import { Categories } from '@/collections/Categories'
 import { Events } from '@/collections/Events'
+import { Leads } from '@/collections/Leads'
 import { Media } from '@/collections/Media'
 import { Pages } from '@/collections/Pages'
 import { Posts } from '@/collections/Posts'
@@ -59,6 +60,7 @@ export default buildConfig({
     Media,
     Posts,
     Events,
+    Leads,
     Testimonials,
     AgentMessages,
     AgentTraces,
@@ -75,9 +77,11 @@ export default buildConfig({
           ? { rejectUnauthorized: false }
           : undefined,
     },
-    // push: true auto-mutates schema on every start — dangerous in production.
+    // push: true auto-mutates schema on every start — dangerous in production or remote Supabase.
     // Use `pnpm payload migrate` for schema changes.
-    push: process.env.NODE_ENV === 'development',
+    push:
+      process.env.NODE_ENV === 'development' &&
+      !process.env.DATABASE_URL?.includes('supabase'),
   }),
   editor: lexicalEditor({
     features: () => {
