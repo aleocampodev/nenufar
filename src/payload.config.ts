@@ -77,9 +77,11 @@ export default buildConfig({
           ? { rejectUnauthorized: false }
           : undefined,
     },
-    // push: true auto-mutates schema on every start — dangerous in production.
+    // push: true auto-mutates schema on every start — dangerous in production or remote Supabase.
     // Use `pnpm payload migrate` for schema changes.
-    push: process.env.NODE_ENV === 'development',
+    push:
+      process.env.NODE_ENV === 'development' &&
+      !process.env.DATABASE_URL?.includes('supabase'),
   }),
   editor: lexicalEditor({
     features: () => {

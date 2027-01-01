@@ -61,8 +61,8 @@ export function TestimonialsGridClient({ testimonials }: TestimonialsGridClientP
     }
   }, [activeTestimonial])
 
-  // Get details for active testimonial
-  const activeDetails = activeTestimonial
+  // Get details for active testimonial — prefer real uploaded photo when available
+  const fallbackDetails = activeTestimonial
     ? defaultPieceDetails[String(activeTestimonial.id)] || {
         pieceName: 'Joya de Autor en Mostacilla Calibrada',
         technique: 'Tejido artesanal hecho a mano con técnicas ancestrales colombianas.',
@@ -70,6 +70,13 @@ export function TestimonialsGridClient({ testimonials }: TestimonialsGridClientP
         image: getSupabasePublicUrl('landing-image1.jpeg'),
       }
     : null
+  const activeDetails =
+    activeTestimonial && fallbackDetails
+      ? {
+          ...fallbackDetails,
+          image: activeTestimonial.avatarUrl || fallbackDetails.image,
+        }
+      : null
 
   return (
     <>
@@ -99,6 +106,19 @@ export function TestimonialsGridClient({ testimonials }: TestimonialsGridClientP
                 className="relative flex flex-col justify-between h-full p-7 sm:p-8 rounded-3xl bg-white border border-neutral-200/70 shadow-[0_4px_25px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_35px_rgba(233,30,140,0.08)] hover:border-brand/30 transition-all duration-300 group cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-brand/40"
               >
                 <div>
+                  {/* Foto real de la clienta luciendo la joya (cuando está cargada en CMS) */}
+                  {t.avatarUrl && (
+                    <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-5 border border-brand/15 bg-neutral-100">
+                      <Image
+                        src={t.avatarUrl}
+                        alt={`Testimonio de ${t.authorName}`}
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        fill
+                        unoptimized
+                      />
+                    </div>
+                  )}
+
                   {/* Comilla Decorativa y Badge de Clic */}
                   <div className="flex items-center justify-between mb-4">
                     <div className="text-brand/30 group-hover:text-brand/60 transition-colors">
