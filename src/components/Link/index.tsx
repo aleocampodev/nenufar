@@ -1,6 +1,7 @@
 import type { Page, Product } from '@/payload-types'
 
 import { Button, type ButtonProps } from '@/components/ui/button'
+import { normalizeWhatsAppUrl } from '@/lib/whatsapp'
 import { cn } from '@/utilities/cn'
 import Link from 'next/link'
 import React from 'react'
@@ -33,14 +34,15 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     url,
   } = props
 
-  const href =
+  const rawHref =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
       ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
           reference.value.slug
         }`
       : url
 
-  if (!href) return null
+  if (!rawHref) return null
+  const href = normalizeWhatsAppUrl(rawHref)
 
   const size = appearance === 'link' ? 'clear' : sizeFromProps
   const newTabProps = newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}

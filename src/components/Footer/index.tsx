@@ -1,3 +1,5 @@
+import { buildWhatsAppUrl } from '@/lib/whatsapp'
+import { CurrentYear } from '@/components/Footer/CurrentYear'
 import type { Footer } from '@/payload-types'
 import { getCachedGlobal, getCachedCategories } from '@/utilities/getGlobals'
 import Link from 'next/link'
@@ -13,7 +15,7 @@ export function getCurrentCopyrightYear(): string {
 
 export async function Footer() {
   const copyrightDate = getCurrentCopyrightYear()
-  const copyrightName = COMPANY_NAME || SITE_NAME || 'Nénufar'
+  const copyrightName = (COMPANY_NAME || SITE_NAME || 'Nenúfar').replace(/Nénufar/g, 'Nenúfar')
 
   let categories: { id: number | string; title: string; slug: string }[] = []
   try {
@@ -136,7 +138,7 @@ export async function Footer() {
                   href="https://www.instagram.com/nenufar.co/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Instagram de Nénufar"
+                  aria-label="Instagram de Nenúfar"
                   className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#E4405F] flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
@@ -149,7 +151,7 @@ export async function Footer() {
                   href="https://www.facebook.com/nenufar.co"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Facebook de Nénufar"
+                  aria-label="Facebook de Nenúfar"
                   className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#1877F2] flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -157,10 +159,12 @@ export async function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://wa.me/?text=Hola%20Shirley%2C%20quisiera%20consultar%20sobre%20las%20joyas%20artesanales%20de%20N%C3%A9nufar"
+                  href={buildWhatsAppUrl(
+                    'Hola Shirley, quisiera consultar sobre las joyas artesanales de Nenúfar',
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="WhatsApp de Nénufar"
+                  aria-label="WhatsApp de Nenúfar"
                   className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#25D366] flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -171,7 +175,7 @@ export async function Footer() {
                   href="https://t.me/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Telegram de Nénufar"
+                  aria-label="Telegram de Nenúfar"
                   className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#229ED9] flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                 >
                   <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -188,7 +192,7 @@ export async function Footer() {
       <div className="border-t border-white/10 py-6 bg-[#3B032F]">
         <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-light">
           <p>
-            &copy; {copyrightDate} {copyrightName}. Todos los derechos reservados.
+            &copy; <CurrentYear fallbackYear={copyrightDate} /> {copyrightName}. Todos los derechos reservados.
           </p>
           <p className="flex items-center gap-1.5">
             <span>Hecho con dedicación en</span>

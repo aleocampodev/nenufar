@@ -4,6 +4,7 @@ import type { CallToActionBlock as CTABlockProps } from '@/payload-types'
 import { RichText } from '@/components/RichText'
 import { CMSLink } from '@/components/Link'
 import { MessageCircle, MapPin, Clock, Sparkles } from 'lucide-react'
+import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import { ScrollReveal } from '@/components/Animation/ScrollReveal'
 
 export const CallToActionBlock: React.FC<
@@ -12,11 +13,9 @@ export const CallToActionBlock: React.FC<
     className?: string
   }
 > = ({ id, links, richText }) => {
-  const whatsappPhone = process.env.NEXT_PUBLIC_SHIRLEY_WHATSAPP?.replace(/\D/g, '') || ''
-  const defaultWhatsappMessage = encodeURIComponent(
+  const defaultWhatsappUrl = buildWhatsAppUrl(
     'Hola Shirley, me gustaría encargar una joya personalizada a mi medida ✨',
   )
-  const defaultWhatsappUrl = `https://wa.me/${whatsappPhone ? whatsappPhone : ''}?text=${defaultWhatsappMessage}`
 
   return (
     <section id={String(id || 'contacto')} className="container py-16 lg:py-24 scroll-mt-24 overflow-hidden">

@@ -4,11 +4,12 @@
  * Constitution §2.7: "the cart IS the order". This module reflects that cart
  * faithfully into a single HTML message for the Telegram channel.
  *
- * Nénufar v3.1 — Fase 4 baseline. Personalization (cart line attributes + cart
+ * Nenúfar v3.1 — Fase 4 baseline. Personalization (cart line attributes + cart
  * note) is Fase 5; COP currency swap is Fase 7. For now we format what the
  * template's plugin-ecommerce Cart actually exposes.
  */
 
+import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import type { Cart } from '@/payload-types'
 
 export interface BuyerInfo {
@@ -202,5 +203,5 @@ export function formatOrderMessage({
  */
 export function formatWhatsAppLink(buyer: BuyerInfo, orderId: string): string {
   const text = `Hola Shirley, te escribo desde la web por mi pedido #${orderId} 😊`
-  return `https://wa.me/?text=${encodeURIComponent(text)}`
+  return buildWhatsAppUrl(text)
 }
