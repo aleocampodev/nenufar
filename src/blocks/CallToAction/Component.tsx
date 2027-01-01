@@ -2,7 +2,7 @@ import React from 'react'
 
 import type { CallToActionBlock as CTABlockProps } from '@/payload-types'
 import { RichText } from '@/components/RichText'
-import { CMSLink } from '@/components/Link'
+import { LeadCaptureForm } from '@/components/LeadCaptureForm'
 import { MessageCircle, MapPin, Clock, Sparkles } from 'lucide-react'
 import { ScrollReveal } from '@/components/Animation/ScrollReveal'
 
@@ -12,11 +12,12 @@ export const CallToActionBlock: React.FC<
     className?: string
   }
 > = ({ id, links, richText }) => {
-  const whatsappPhone = process.env.NEXT_PUBLIC_SHIRLEY_WHATSAPP?.replace(/\D/g, '') || ''
+  const whatsappPhone =
+    process.env.NEXT_PUBLIC_SHIRLEY_WHATSAPP?.replace(/\D/g, '') || '573011208757'
   const defaultWhatsappMessage = encodeURIComponent(
     'Hola Shirley, me gustaría encargar una joya personalizada a mi medida ✨',
   )
-  const defaultWhatsappUrl = `https://wa.me/${whatsappPhone ? whatsappPhone : ''}?text=${defaultWhatsappMessage}`
+  const defaultWhatsappUrl = `https://wa.me/${whatsappPhone}?text=${defaultWhatsappMessage}`
 
   return (
     <section id={String(id || 'contacto')} className="container py-16 lg:py-24 scroll-mt-24 overflow-hidden">
@@ -72,52 +73,24 @@ export const CallToActionBlock: React.FC<
               </div>
             </div>
 
-            {/* Columna Derecha: Acciones de Contacto */}
-            <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-center gap-4">
-              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto items-stretch lg:items-end">
-                {links && links.length > 0 ? (
-                  links.map(({ link }, i) => {
-                    const isPersonalizeOrContact =
-                      link.url === '/contacto' ||
-                      link.url === '#contacto' ||
-                      link.label?.toLowerCase().includes('personalizar')
+            {/* Columna Derecha: Captura de Leads + Acceso Directo a WhatsApp */}
+            <div className="lg:col-span-5 flex flex-col items-stretch justify-center gap-3.5">
+              <LeadCaptureForm source="home" whatsappFallbackUrl={defaultWhatsappUrl} />
 
-                    if (isPersonalizeOrContact) {
-                      return (
-                        <a
-                          key={i}
-                          href={defaultWhatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium bg-brand hover:bg-brand-dark text-white shadow-[0_4px_20px_rgba(233,30,140,0.3)] hover:shadow-[0_6px_28px_rgba(233,30,140,0.45)] transition-all duration-300 w-full sm:w-auto text-center cursor-pointer hover:scale-105 active:scale-95"
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                          {link.label || 'Personalizar mi Joya'}
-                        </a>
-                      )
-                    }
-
-                    return (
-                      <CMSLink
-                        key={i}
-                        size="lg"
-                        className="rounded-full px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium bg-brand hover:bg-brand-dark text-white shadow-[0_4px_20px_rgba(233,30,140,0.3)] hover:shadow-[0_6px_28px_rgba(233,30,140,0.45)] transition-all duration-300 w-full sm:w-auto text-center cursor-pointer"
-                        {...link}
-                      />
-                    )
-                  })
-                ) : (
-                  <a
-                    href={defaultWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-medium bg-brand hover:bg-brand-dark text-white shadow-[0_4px_20px_rgba(233,30,140,0.3)] hover:shadow-[0_6px_28px_rgba(233,30,140,0.45)] transition-all duration-300 w-full sm:w-auto text-center cursor-pointer hover:scale-105 active:scale-95"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Personalizar mi Joya
-                  </a>
-                )}
-                <p className="text-[11px] text-muted-foreground dark:text-white/60 tracking-wider uppercase text-center lg:text-right pt-1">
+              <div className="flex flex-col items-center gap-1.5 pt-1">
+                <a
+                  href={defaultWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 text-xs font-medium text-foreground/80 hover:text-brand transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+                  <span>
+                    O escribe directo por WhatsApp{' '}
+                    {links?.[0]?.link?.label ? `(${links[0].link.label})` : ''}
+                  </span>
+                </a>
+                <p className="text-[11px] text-muted-foreground dark:text-white/60 tracking-wider uppercase text-center">
                   ✦ Atención directa por Shirley · Sin compromiso
                 </p>
               </div>

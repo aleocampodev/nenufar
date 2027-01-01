@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
+import { FeaturedProductsSection } from '@/components/FeaturedProductsSection'
 import { RenderHero } from '@/heros/RenderHero'
 import { generateMeta } from '@/utilities/generateMeta'
 import configPromise from '@payload-config'
@@ -100,6 +101,7 @@ export default async function HomePage() {
   return (
     <article className={isHero ? 'pb-16' : 'pt-8 pb-16'}>
       <RenderHero {...hero} />
+      <FeaturedProductsSection />
       <RenderBlocks blocks={filteredBlocks} />
     </article>
   )

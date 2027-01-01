@@ -21,6 +21,7 @@ import { AgentMessages } from '@/collections/AgentMessages'
 import { AgentTraces } from '@/collections/AgentTraces'
 import { Categories } from '@/collections/Categories'
 import { Events } from '@/collections/Events'
+import { Leads } from '@/collections/Leads'
 import { Media } from '@/collections/Media'
 import { Pages } from '@/collections/Pages'
 import { Posts } from '@/collections/Posts'
@@ -59,6 +60,7 @@ export default buildConfig({
     Media,
     Posts,
     Events,
+    Leads,
     Testimonials,
     AgentMessages,
     AgentTraces,
