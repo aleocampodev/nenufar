@@ -1,4 +1,5 @@
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
+import { CurrentYear } from '@/components/Footer/CurrentYear'
 import type { Footer } from '@/payload-types'
 import { getCachedGlobal, getCachedCategories } from '@/utilities/getGlobals'
 import Link from 'next/link'
@@ -14,7 +15,7 @@ export function getCurrentCopyrightYear(): string {
 
 export async function Footer() {
   const copyrightDate = getCurrentCopyrightYear()
-  const copyrightName = COMPANY_NAME || SITE_NAME || 'Nenúfar'
+  const copyrightName = (COMPANY_NAME || SITE_NAME || 'Nenúfar').replace(/Nénufar/g, 'Nenúfar')
 
   let categories: { id: number | string; title: string; slug: string }[] = []
   try {
@@ -191,7 +192,7 @@ export async function Footer() {
       <div className="border-t border-white/10 py-6 bg-[#3B032F]">
         <div className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-light">
           <p>
-            &copy; {copyrightDate} {copyrightName}. Todos los derechos reservados.
+            &copy; <CurrentYear fallbackYear={copyrightDate} /> {copyrightName}. Todos los derechos reservados.
           </p>
           <p className="flex items-center gap-1.5">
             <span>Hecho con dedicación en</span>
