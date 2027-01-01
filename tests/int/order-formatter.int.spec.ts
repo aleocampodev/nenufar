@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import { formatOrderMessage, formatWhatsAppLink } from '@/lib/order-formatter'
+import { DEFAULT_SHIRLEY_WHATSAPP, normalizeWhatsAppUrl } from '@/lib/whatsapp'
 import type { Cart } from '@/payload-types'
 
 // Minimal cart fixture — only the fields formatOrderMessage reads
@@ -108,14 +109,23 @@ describe('formatOrderMessage', () => {
 })
 
 describe('formatWhatsAppLink', () => {
-  it('genera un link de wa.me con el orderId', () => {
+  it('genera un link de wa.me con el numero de Shirley y el orderId', () => {
     const link = formatWhatsAppLink(BUYER, 'ORD-001')
-    expect(link).toContain('wa.me')
+    expect(link).toContain(`https://wa.me/${DEFAULT_SHIRLEY_WHATSAPP}?text=`)
     expect(link).toContain('ORD-001')
   })
 
   it('URL-encodea el texto del mensaje', () => {
     const link = formatWhatsAppLink(BUYER, 'ORD-001')
     expect(link).not.toContain(' ')
+  })
+
+  it('normaliza links wa.me legacy sin numero de telefono', () => {
+    const normalized = normalizeWhatsAppUrl(
+      'https://wa.me/?text=Hola%20Shirley%20de%20N%C3%A9nufar',
+    )
+    expect(normalized).toBe(
+      `https://wa.me/${DEFAULT_SHIRLEY_WHATSAPP}?text=Hola%20Shirley%20de%20Nen%C3%BAfar`,
+    )
   })
 })

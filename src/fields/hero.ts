@@ -139,7 +139,7 @@ export const hero: Field = {
           name: 'whatsappUrl',
           type: 'text',
           label: 'URL de WhatsApp',
-          defaultValue: 'https://wa.me/?text=Hola%2C%20quisiera%20consultar%20sobre%20las%20joyas%20artesanales%20de%20Nen%C3%BAfar',
+          defaultValue: 'https://wa.me/573011208757?text=Hola%2C%20quisiera%20consultar%20sobre%20las%20joyas%20artesanales%20de%20Nen%C3%BAfar',
         },
         {
           name: 'telegramUrl',

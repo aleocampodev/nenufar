@@ -2,6 +2,7 @@
 
 import type { Media } from '@/payload-types'
 import React, { useRef } from 'react'
+import { buildWhatsAppUrl, normalizeWhatsAppUrl } from '@/lib/whatsapp'
 import Link from 'next/link'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -74,9 +75,10 @@ export const SliderHeroClient: React.FC<{
 
   const instagram = socialLinks?.instagramUrl ?? 'https://www.instagram.com/nenufar.co/'
   const facebook = socialLinks?.facebookUrl ?? 'https://www.facebook.com/nenufar.co'
-  const whatsapp =
-    socialLinks?.whatsappUrl ??
-    'https://wa.me/?text=Hola%2C%20quisiera%20consultar%20sobre%20las%20joyas%20artesanales%20de%20Nen%C3%BAfar'
+  const whatsapp = normalizeWhatsAppUrl(
+    socialLinks?.whatsappUrl ||
+      buildWhatsAppUrl('Hola, quisiera consultar sobre las joyas artesanales de Nenúfar'),
+  )
   const telegram = socialLinks?.telegramUrl ?? 'https://t.me/'
   const hasSocial = Boolean(instagram || facebook || whatsapp || telegram)
 

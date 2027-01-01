@@ -75,7 +75,7 @@ export const homeStaticData: () => RequiredDataFromCollectionSlug<'pages'> = () 
         instagramUrl: 'https://www.instagram.com/nenufar.co/',
         facebookUrl: 'https://www.facebook.com/nenufar.co',
         whatsappUrl:
-          'https://wa.me/?text=Hola%2C%20quisiera%20consultar%20sobre%20las%20joyas%20artesanales%20de%20Nen%C3%BAfar',
+          'https://wa.me/573011208757?text=Hola%2C%20quisiera%20consultar%20sobre%20las%20joyas%20artesanales%20de%20Nen%C3%BAfar',
         telegramUrl: 'https://t.me/',
       },
       // Slider slides - Krafti 3 editorial slides with high-res jewelry photography
@@ -309,7 +309,7 @@ export const homeStaticData: () => RequiredDataFromCollectionSlug<'pages'> = () 
           {
             link: {
               type: 'custom',
-              url: 'https://wa.me/?text=Hola%20Shirley%2C%20me%20gustar%C3%ADa%20encargar%20una%20joya%20personalizada%20a%20mi%20medida%20%E2%9C%A8',
+              url: 'https://wa.me/573011208757?text=Hola%20Shirley%2C%20me%20gustar%C3%ADa%20encargar%20una%20joya%20personalizada%20a%20mi%20medida%20%E2%9C%A8',
               label: 'Personalizar mi Joya',
               appearance: 'default',
             },

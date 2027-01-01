@@ -9,6 +9,7 @@
  * template's plugin-ecommerce Cart actually exposes.
  */
 
+import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import type { Cart } from '@/payload-types'
 
 export interface BuyerInfo {
@@ -202,5 +203,5 @@ export function formatOrderMessage({
  */
 export function formatWhatsAppLink(buyer: BuyerInfo, orderId: string): string {
   const text = `Hola Shirley, te escribo desde la web por mi pedido #${orderId} 😊`
-  return `https://wa.me/?text=${encodeURIComponent(text)}`
+  return buildWhatsAppUrl(text)
 }

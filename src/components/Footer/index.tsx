@@ -1,3 +1,4 @@
+import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import type { Footer } from '@/payload-types'
 import { getCachedGlobal, getCachedCategories } from '@/utilities/getGlobals'
 import Link from 'next/link'
@@ -157,7 +158,9 @@ export async function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://wa.me/?text=Hola%20Shirley%2C%20quisiera%20consultar%20sobre%20las%20joyas%20artesanales%20de%20Nen%C3%BAfar"
+                  href={buildWhatsAppUrl(
+                    'Hola Shirley, quisiera consultar sobre las joyas artesanales de Nenúfar',
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp de Nenúfar"
